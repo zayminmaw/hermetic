@@ -1,8 +1,7 @@
 #pragma once
 
 #include <expected>
-#include "account_id.hpp"
-#include "entry_id.hpp"
+#include "id.hpp"
 #include "money.hpp"
 
 namespace hermetic {
