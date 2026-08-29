@@ -2,6 +2,7 @@
 
 #include <expected>
 #include <string>
+#include "account_id.hpp"
 
 namespace hermetic {
 
@@ -19,9 +20,10 @@ namespace hermetic {
 
     class Account {
         private:
-            Account(std::string name, AccountType type): name_(std::move(name)), type_(type) {}
+            Account(AccountId id, std::string name, AccountType type): name_(std::move(name)), type_(type), id_(id) {}
             std::string name_;
             AccountType type_;
+            AccountId id_;
             
         public:
             const std::string& name() const { return name_; }
@@ -31,7 +33,7 @@ namespace hermetic {
                 if (name.empty()) {
                     return std::unexpected(AccountError::EmptyName);
                 }
-                return Account(std::move(name), type);
+                return Account(AccountId::generate(), std::move(name), type);
             }
     };
 }
