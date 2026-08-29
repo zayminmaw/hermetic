@@ -29,7 +29,7 @@ namespace hermetic {
                     }
                 }
 
-                if (!(debit_total == credit_total)) {
+                if (debit_total != credit_total) {
                     return std::unexpected(TransactionError::Unbalanced);
                 }
 
