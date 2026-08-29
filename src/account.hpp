@@ -7,11 +7,13 @@
 namespace hermetic {
 
     enum class AccountType {
+        // Debit: value receiver
         Asset,
+        Expense,
+        // Credit: value giver / source
         Liability,
         Equity,
-        Revenue,
-        Expense
+        Revenue
     };
 
     enum class AccountError {
@@ -26,6 +28,7 @@ namespace hermetic {
             AccountId id_;
             
         public:
+            const AccountId& id() const { return id_; }
             const std::string& name() const { return name_; }
             const AccountType type() const { return type_; }
 
