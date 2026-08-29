@@ -23,6 +23,10 @@ namespace hermetic {
                 return minor_units_ == other.minor_units_;
             }
 
+            Money operator+(const Money& other) const {
+                return Money(minor_units_ + other.minor_units_);
+            }
+
         private:
             explicit Money(std::int64_t minor_units): minor_units_(minor_units) {};
             std::int64_t minor_units_;
